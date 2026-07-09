@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expense Tracker Pro</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <div class="header">
+
+        <div></div>
+
+        <h1>
+            <i class="fa-solid fa-wallet"></i>
+            Expense Tracker
+        </h1>
+
+        <div class="menu-wrapper">
+
+            <button id="menuBtn" class="menu-btn">
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+            </button>
+
+            <div id="menuDropdown" class="menu-dropdown">
+
+                <button onclick="newSheet()">
+                    <i class="fa-solid fa-folder-plus"></i>
+                    New Sheet
+                </button>
+
+                <button onclick="openHistory()">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    History
+                </button>
+
+                <button onclick="openDeleteSheet()">
+                    <i class="fa-solid fa-trash"></i>
+                    Delete Sheet
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Sheet Name -->
+
+    <div class="card">
+
+        <label>Expense Sheet Name</label>
+
+        <div class="sheet-box">
+
+            <input
+                type="text"
+                id="sheetNameInput"
+                placeholder="Enter Sheet Name">
+
+            <button id="saveSheetBtn">
+                Save Sheet
+            </button>
+
+        </div>
+
+        <h3 id="currentSheet">
+            Sheet : Main
+        </h3>
+
+    </div>
+
+    <!-- Expense Form -->
+
+    <div class="card">
+
+        <div class="form-grid">
+
+            <div>
+                <label>Expense Name</label>
+
+                <input
+                    type="text"
+                    id="expenseName"
+                    placeholder="Enter expense">
+            </div>
+
+            <div>
+                <label>Expense Amount</label>
+
+                <input
+                    type="number"
+                    id="expenseAmount"
+                    placeholder="Enter amount">
+            </div>
+
+            <div>
+                <label>Date (Optional)</label>
+
+                <input
+                    type="date"
+                    id="expenseDate">
+            </div>
+
+        </div>
+
+        <button id="addExpenseBtn" class="primary-btn">
+            <i class="fa-solid fa-plus"></i>
+            Add Expense
+        </button>
+
+    </div>
+
+    <!-- Summary -->
+
+    <div class="summary-card">
+
+        <div class="summary-box">
+            <span>Total Expenses</span>
+            <h2 id="totalAmount">₹0</h2>
+        </div>
+
+        <div class="summary-box">
+            <span>Total Entries</span>
+            <h2 id="totalEntries">0</h2>
+        </div>
+
+    </div>
+
+    <!-- Expense Table -->
+
+    <div class="table-card">
+    <div class="table-responsive">
+        <table>
+
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Expense</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="expenseTable">
+            </tbody>
+
+        </table>
+    </div>
+    </div>
+
+</div>
+
+<!-- History Modal -->
+
+<div id="historyModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>History</h2>
+            <button onclick="closeHistory()">✕</button>
+        </div>
+
+        <div id="historyList"></div>
+
+    </div>
+
+</div>
+
+<!-- Delete Sheet Modal -->
+
+<div id="deleteModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Delete Sheet</h2>
+            <button onclick="closeDeleteSheet()">✕</button>
+        </div>
+
+        <div id="deleteSheetList"></div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
